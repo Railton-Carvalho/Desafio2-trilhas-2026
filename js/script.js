@@ -160,3 +160,35 @@ function validateField(name) {
   return true;
 }
 
+/* ---------- Eventos ---------- */
+Object.keys(fields).forEach((name) => {
+  const input = fields[name];
+  const isChoice = input.tagName === "SELECT" || input.type === "checkbox";
+
+  // valida ao sair do campo; depois do primeiro erro, revalida enquanto digita
+  input.addEventListener(isChoice ? "change" : "blur", () => validateField(name));
+  input.addEventListener("input", () => {
+    if (input.closest(".field").classList.contains("has-error")) validateField(name);
+  });
+});
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  successMessage.hidden = true;
+
+  const results = Object.keys(fields).map(validateField);
+  const firstInvalid = Object.keys(fields).find((_, i) => !results[i]);
+
+  if (firstInvalid) {
+    fields[firstInvalid].focus();
+    return;
+  }
+
+  form.reset();
+  successMessage.hidden = false;
+});
+
+form.addEventListener("reset", () => {
+  Object.values(fields).forEach(clearError);
+  successMessage.hidden = true;
+});
