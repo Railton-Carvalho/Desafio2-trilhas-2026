@@ -1,35 +1,35 @@
 # Desafio 2 - Trilhas
 
-Formulário de inscrição do Programa Trilhas, feito só com HTML, CSS e JavaScript puro, seguindo o layout do Figma.
+Esse é o meu projeto do desafio 2 do Trilhas. A ideia era fazer o formulário de inscrição igual ao que tava no Figma, usando só HTML, CSS e JavaScript (sem framework nenhum).
 
-## Como rodar
+## Como abrir
 
-Basta abrir o `index.html` no navegador. Se preferir um servidor local:
+É só baixar ou clonar o repositório e abrir o arquivo `index.html` no navegador. Também dá pra usar o Live Server do VS Code.
 
-```bash
-python -m http.server 5500
-```
+## O que eu fiz
 
-e acessar `http://localhost:5500`.
+- Montei o formulário com os campos: nome, data de nascimento, CPF, sexo, e-mail e telefone
+- Coloquei a parte azul do lado com a ilustração e as logos
+- Fiz máscaras pra data, CPF e telefone (vai colocando os pontos, barras e parênteses sozinho enquanto digita)
+- Fiz as validações dos campos, quando tem algo errado a borda fica vermelha e aparece uma mensagem embaixo
+- O CPF é validado de verdade pelos dígitos verificadores (pesquisei como funcionava a conta)
+- O telefone confere se o DDD existe
+- A data não pode ser no futuro
+- Tem que marcar o checkbox dos termos pra conseguir enviar
+- O botão cancelar limpa tudo
+- Tentei deixar responsivo, no celular a parte azul vai pra cima
 
-## O que o formulário faz
+## O que eu aprendi
 
-- Máscaras para data de nascimento, CPF e telefone
-- Validação de cada campo ao sair dele, com a mensagem de erro logo abaixo
-- Nome com pelo menos nome e sobrenome
-- Data de nascimento real e não futura
-- CPF validado pelos dígitos verificadores
-- E-mail com formato válido
-- Telefone com DDD existente e 10 ou 11 dígitos
-- Aceite obrigatório dos termos
-- Botão "Cancelar" limpa o formulário
-- Layout responsivo: em telas pequenas o painel azul vai para o topo
+Aprendi bastante sobre validação de formulário com JavaScript e sobre usar grid e flexbox no CSS. A parte que mais deu trabalho foi a máscara do telefone, porque tem número com 8 e com 9 dígitos.
 
-## Estrutura
+## Pastas
 
 ```
-index.html
-css/style.css
-js/script.js
-assets/
+index.html      -> página
+css/style.css   -> estilos
+js/script.js    -> máscaras e validações
+assets/         -> imagens
 ```
+
+Feito por Railton Carvalho
