@@ -64,3 +64,99 @@ Object.entries(masks).forEach(([name, mask]) => {
   });
 });
 
+/* ---------- Regras de validação ---------- */
+function isValidCpf(value) {
+  const cpf = onlyDigits(value);
+  if (cpf.length !== 11 || /^(\d)\1{10}$/.test(cpf)) return false;
+
+  const checkDigit = (length) => {
+    let sum = 0;
+    for (let i = 0; i < length; i++) {
+      sum += Number(cpf[i]) * (length + 1 - i);
+    }
+    const rest = (sum * 10) % 11;
+    return rest === 10 ? 0 : rest;
+  };
+
+  return checkDigit(9) === Number(cpf[9]) && checkDigit(10) === Number(cpf[10]);
+}
+
+function parseDate(value) {
+  const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(value);
+  if (!match) return null;
+  const [, day, month, year] = match.map(Number);
+  const date = new Date(year, month - 1, day);
+  const isReal =
+    date.getFullYear() === year &&
+    date.getMonth() === month - 1 &&
+    date.getDate() === day;
+  return isReal ? date : null;
+}
+
+const VALID_DDDS = [
+  11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 24, 27, 28, 31, 32, 33, 34, 35,
+  37, 38, 41, 42, 43, 44, 45, 46, 47, 48, 49, 51, 53, 54, 55, 61, 62, 63, 64,
+  65, 66, 67, 68, 69, 71, 73, 74, 75, 77, 79, 81, 82, 83, 84, 85, 86, 87, 88,
+  89, 91, 92, 93, 94, 95, 96, 97, 98, 99,
+];
+
+const validators = {
+  nome(value) {
+    const name = value.trim();
+    if (!name) return "Informe seu nome completo";
+    if (!/^[A-Za-zÀ-ÖØ-öø-ÿ' ]+$/.test(name)) return "O nome deve conter apenas letras";
+    if (name.split(/\s+/).length < 2) return "Informe nome e sobrenome";
+    return "";
+  },
+
+  nascimento(value) {
+    if (!value) return "Informe sua data de nascimento";
+    const date = parseDate(value);
+    if (!date) return "Insira uma data válida";
+    const today = new Date();
+    if (date > today) return "A data não pode estar no futuro";
+    if (date.getFullYear() < today.getFullYear() - 120) return "Insira uma data válida";
+    return "";
+  },
+
+  cpf(value) {
+    if (!value) return "Informe seu CPF";
+    return isValidCpf(value) ? "" : "Insira um CPF válido";
+  },
+
+  sexo(value) {
+    return value ? "" : "Selecione uma opção";
+  },
+
+  email(value) {
+    const email = value.trim();
+    if (!email) return "Informe seu e-mail";
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? "" : "Insira um e-mail válido";
+  },
+
+  telefone(value) {
+    const digits = onlyDigits(value);
+    if (!digits) return "Informe seu telefone";
+    const isValidLength = digits.length === 10 || (digits.length === 11 && digits[2] === "9");
+    if (!isValidLength || !VALID_DDDS.includes(Number(digits.slice(0, 2)))) {
+      return "Insira um número de telefone válido";
+    }
+    return "";
+  },
+
+  termos(_, input) {
+    return input.checked ? "" : "Você precisa aceitar os termos para continuar";
+  },
+};
+
+function validateField(name) {
+  const input = fields[name];
+  const message = validators[name](input.value, input);
+  if (message) {
+    setError(input, message);
+    return false;
+  }
+  clearError(input);
+  return true;
+}
+
