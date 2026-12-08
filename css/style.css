@@ -1,0 +1,111 @@
+:root {
+  --color-primary: #e94b1b;
+  --color-primary-hover: #cf3f12;
+  --color-blue: #2234a8;
+  --color-error: #d92d20;
+  --color-success: #12805c;
+  --color-title: #1d1d1f;
+  --color-text: #3a3a3c;
+  --color-muted: #5c5c60;
+  --color-border: #d6d6db;
+  --color-white: #ffffff;
+  --radius: 6px;
+  --font: "Poppins", Arial, Helvetica, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--color-text);
+  background: var(--color-white);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ---------- Layout ---------- */
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 591fr) minmax(0, 561fr);
+  min-height: 100vh;
+}
+
+.form-panel {
+  padding: 70px 56px 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.form-panel > * {
+  width: 100%;
+  max-width: 476px;
+}
+
+.brand-panel {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: var(--color-blue);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 40px;
+}
+
+.illustration {
+  width: 460px;
+  max-width: 100%;
+  height: auto;
+}
+
+.logos {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-trilhas {
+  width: 113px;
+  height: auto;
+}
+
+.logo-inova {
+  width: 56px;
+  height: auto;
+}
+
+.logo-divider {
+  width: 2px;
+  height: 24px;
+  background: var(--color-white);
+  border-radius: 1px;
+}
+
+/* ---------- Header ---------- */
+.form-header h1 {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--color-title);
+}
+
+.form-header p {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--color-muted);
+}
+
